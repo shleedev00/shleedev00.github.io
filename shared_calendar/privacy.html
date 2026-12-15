@@ -117,6 +117,7 @@
 </table>
 </div>
 <p>앱이 진짜 Calwy 앱인지 확인하려고 Apple의 기기 확인 기능(App Attest)과 Firebase App Check를 씁니다. 이때 개인을 알아볼 수 있는 정보는 보내지 않습니다.</p>
+<p>앱을 켤 때 서비스 장애·업데이트 같은 공지가 있는지 확인하려고 Google Firebase 원격 설정(Remote Config)을 씁니다. 이때 Firebase 설치 ID(앱을 설치할 때 정해지는 무작위 번호)와 앱 버전·기기 종류 같은 기본 정보가 Google로 전송됩니다. 로그인 계정과 연결하지 않으며, 공지를 보여 주는 데만 씁니다. 한 번 닫은 공지의 번호는 다시 띄우지 않으려고 휴대폰 안에만 저장합니다.</p>
 
 <h2>2. 서버로 보내지 않는 정보 (휴대폰 안에만)</h2>
 <ul>
@@ -161,9 +162,9 @@
   <tr><th>받는 곳 (나라)</th><th>맡기는 일</th><th>옮겨지는 정보</th><th>보관 기간</th></tr>
   <tr>
     <td>Google LLC (미국)<br>Firebase</td>
-    <td>로그인(Google로 로그인 포함), 서버 저장, 일정 사진 저장, 서버 기능, 푸시 알림 보내기, 앱 확인(App Check)</td>
-    <td>위 1번의 정보 전부</td>
-    <td>계정·데이터 삭제 때까지 (아래 7번)<br>기록·일정 사진·서버 기능의 위치는 대한민국 서울(asia-northeast3)입니다. 다만 로그인(Firebase Authentication)은 미국에서 처리되고, 푸시 알림 보내기(Firebase Cloud Messaging)는 Google이 운영하는 여러 나라의 시설에서 처리될 수 있습니다.</td>
+    <td>로그인(Google로 로그인 포함), 서버 저장, 일정 사진 저장, 서버 기능, 푸시 알림 보내기, 앱 확인(App Check), 앱 공지 받기(원격 설정)</td>
+    <td>위 1번의 정보 전부, 앱 공지를 받을 때의 Firebase 설치 ID·앱 버전·기기 종류</td>
+    <td>계정·데이터 삭제 때까지 (아래 7번)<br>기록·일정 사진·서버 기능의 위치는 대한민국 서울(asia-northeast3)입니다. 다만 로그인(Firebase Authentication)은 미국에서 처리되고, 푸시 알림 보내기(Firebase Cloud Messaging)와 앱 공지 받기(Firebase 원격 설정)는 Google이 운영하는 여러 나라의 시설에서 처리될 수 있습니다. 앱 공지에 쓰는 Firebase 설치 ID는 Google 방침에 따라 보관됩니다.</td>
   </tr>
   <tr>
     <td>Anthropic PBC (미국)</td>
